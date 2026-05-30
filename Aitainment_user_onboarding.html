@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mission Based Revision Journey</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#ececf8;
+  padding:32px 40px 48px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  color:#111827;
+}
+
+.phone{
+  width:320px;
+  height:720px;
+  background:#fff;
+  border-radius:32px;
+  overflow:hidden;
+  border:10px solid #111;
+  box-shadow:0 30px 80px rgba(0,0,0,0.18);
+  position:relative;
+}
+
+.screen{
+  display:none;
+  height:100%;
+  padding:18px 14px;
+  flex-direction:column;
+  background:white;
+}
+
+.screen.active{
+  display:flex;
+}
+
+.content{
+  flex:1;
+}
+
+.actions{
+  margin-top:auto;
+  padding-top:10px;
+  background:white;
+  position:sticky;
+  bottom:0;
+  border-top:1px solid #F3F4F6;
+}
+
+.label{
+  font-size:12px;
+  font-weight:700;
+  color:#6D5EF7;
+  margin-bottom:6px;
+}
+
+.progress-bar-wrap{
+  width:100%;
+  height:4px;
+  background:#E5E7EB;
+  border-radius:999px;
+  margin-bottom:14px;
+  overflow:hidden;
+}
+
+.progress-bar-fill{
+  height:4px;
+  background:#6D5EF7;
+  border-radius:999px;
+  transition:width 0.3s ease;
+}
+
+h1{
+  font-size:20px;
+  line-height:1.2;
+  margin-bottom:12px;
+  font-weight:800;
+}
+
+.sub{
+  font-size:12px;
+  line-height:1.6;
+  color:#6b7280;
+}
+
+.hero{
+  background:linear-gradient(135deg,#1e1b4b,#6d5ef7);
+  padding:10px;
+  border-radius:18px;
+  color:white;
+  margin-top:14px;
+}
+
+.stats{
+  display:flex;
+  gap:6px;
+}
+
+.stat{
+  flex:1;
+  background:rgba(255,255,255,0.12);
+  padding:8px 4px;
+  border-radius:14px;
+  text-align:center;
+}
+
+.stat strong{
+  display:block;
+  font-size:13px;
+  margin-bottom:4px;
+  white-space:nowrap;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:16px;
+}
+
+.card{
+  border:1px solid #E5E7EB;
+  padding:12px;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+.card.selected{
+  border-color:#6D5EF7;
+  background:#F2F0FF;
+}
+
+.card-title{
+  font-weight:700;
+  margin-bottom:6px;
+  font-size:13px;
+}
+
+.card-sub{
+  font-size:11px;
+  color:#6b7280;
+}
+
+.insight{
+  margin-top:16px;
+  padding:10px 12px;
+  background:#F4F3FF;
+  border-left:4px solid #6D5EF7;
+  border-radius:0 12px 12px 0;
+  font-size:12px;
+  line-height:1.6;
+  color:#3d2ea0;
+}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+.chip{
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid #D1D5DB;
+  font-size:12px;
+  background:white;
+}
+
+.chip.selected{
+  background:#F2F0FF;
+  border-color:#6D5EF7;
+  color:#6D5EF7;
+  font-weight:700;
+}
+
+.cta{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:16px;
+  background:#6D5EF7;
+  color:white;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+
+.video-box{
+  height:180px;
+  background:#2b2b2b;
+  border-radius:12px;
+  margin-top:16px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+}
+
+.play-btn{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.95);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  position:relative;
+}
+
+.play-btn::before{
+  content:'';
+  width:0;
+  height:0;
+  border-top:12px solid transparent;
+  border-bottom:12px solid transparent;
+  border-left:18px solid #6D5EF7;
+  margin-left:4px;
+}
+
+.video-label{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:#6D5EF7;
+  color:white;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.video-time{
+  position:absolute;
+  bottom:12px;
+  right:12px;
+  background:rgba(0,0,0,0.7);
+  color:white;
+  font-size:11px;
+  padding:3px 8px;
+  border-radius:6px;
+}
+
+.video-title{
+  position:absolute;
+  bottom:48px;
+  left:18px;
+  right:18px;
+  color:white;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.5;
+}
+
+.feature{
+  display:flex;
+  gap:12px;
+  margin-top:16px;
+  align-items:flex-start;
+}
+
+.feature-icon{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:#F2F0FF;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+
+.feature-title{
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+
+.feature-sub{
+  font-size:12px;
+  line-height:1.5;
+}
+
+
+.signup-input{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-bottom:1px solid #D1D5DB;
+  font-size:16px;
+  margin-top:24px;
+  outline:none;
+  color:#111827;
+}
+
+.google-btn{
+  width:100%;
+  padding:10px;
+  border:1px solid #D1D5DB;
+  border-radius:16px;
+  background:white;
+  font-size:14px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  cursor:pointer;
+  margin-top:16px;
+}
+
+.trust-row{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin-top:14px;
+  font-size:12px;
+  color:#6b7280;
+}
+
+.stats-simple{
+  display:flex;
+  justify-content:space-between;
+  margin-top:26px;
+}
+
+.simple-stat{
+  text-align:center;
+}
+
+.simple-stat strong{
+  display:block;
+  font-size:16px;
+  margin-bottom:4px;
+}
+
+.or-text{
+  text-align:center;
+  margin-top:16px;
+  font-size:13px;
+  color:#6b7280;
+}
+
+
+.otp-row{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.otp-box{
+  width:48px;
+  height:60px;
+  border-radius:12px;
+  background:#F2F0FF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:700;
+  color:#6D5EF7;
+}
+
+.otp-empty{
+  background:transparent;
+  color:#6b7280;
+  font-size:28px;
+}
+
+.resend{
+  text-align:center;
+  margin-top:16px;
+  font-size:13px;
+}
+
+.resend span{
+  color:#6D5EF7;
+}
+
+.wait-box{
+  margin-top:50px;
+  font-size:14px;
+  line-height:1.7;
+  color:#111827;
+}
+
+
+.top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.goal{
+  text-align:right;
+  font-size:12px;
+  line-height:1.4;
+}
+
+.goal strong{
+  color:#6D5EF7;
+}
+
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+  overflow-x:auto;
+}
+
+.tab{
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.tab.active{
+  background:#6D5EF7;
+  color:white;
+}
+
+.section-title{
+  margin-top:16px;
+  font-size:16px;
+  font-weight:700;
+}
+
+.resume-card{
+  display:flex;
+  gap:14px;
+  margin-top:16px;
+  align-items:center;
+}
+
+.resume-thumb{
+  width:86px;
+  height:86px;
+  border-radius:12px;
+  background:#2b2b2b;
+  flex-shrink:0;
+}
+
+.resume-title{
+  font-size:14px;
+  font-weight:700;
+  line-height:1.4;
+}
+
+.resume-sub{
+  font-size:12px;
+  margin-top:4px;
+}
+
+.progress-line{
+  width:74px;
+  height:5px;
+  background:#5B4BCF;
+  border-radius:999px;
+  margin-top:12px;
+  display:block;
+}
+
+.trending-row{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  margin-top:18px;
+}
+
+.video-card{
+  min-width:170px;
+}
+
+.video-thumb{
+  height:100px;
+  border-radius:12px;
+  background:#2b2b2b;
+  position:relative;
+}
+
+.video-thumb.blue{
+  background:#182044;
+}
+
+.video-duration{
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  background:black;
+  color:white;
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:8px;
+}
+
+.video-name{
+  font-size:13px;
+  font-weight:700;
+  margin-top:12px;
+  display:block;
+  line-height:1.5;
+}
+
+.video-meta{
+  font-size:11px;
+  margin-top:4px;
+}
+
+
+.goal-options{
+  display:flex;
+  justify-content:space-between;
+  margin-top:24px;
+}
+
+.goal-option{
+  flex:1;
+  text-align:center;
+  padding:14px 10px;
+  border-radius:12px;
+  margin:0 4px;
+  border:1px solid #E5E7EB;
+  cursor:pointer;
+}
+
+.goal-option.active{
+  background:#F2F0FF;
+  color:#6D5EF7;
+  border-color:#6D5EF7;
+}
+
+.goal-time{
+  font-size:14px;
+  font-weight:700;
+}
+
+.goal-sub{
+  font-size:11px;
+  margin-top:4px;
+}
+
+.revise-title{
+  margin-top:16px;
+  font-size:16px;
+  font-weight:700;
+}
+
+.time-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px;
+  border-radius:16px;
+  margin-top:16px;
+}
+
+.time-card.active{
+  background:#F2F0FF;
+}
+
+.time-main{
+  font-size:14px;
+  font-weight:700;
+}
+
+.time-sub{
+  font-size:12px;
+  margin-top:4px;
+}
+
+
+.toggle{
+  width:38px;
+  height:22px;
+  border-radius:999px;
+  background:#D1D5DB;
+  position:relative;
+  cursor:pointer;
+  transition:.2s;
+  flex-shrink:0;
+}
+
+.toggle::after{
+  content:'';
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:white;
+  position:absolute;
+  top:3px;
+  left:3px;
+  transition:.2s;
+}
+
+.toggle.active{
+  background:#6D5EF7;
+}
+
+.toggle.active::after{
+  left:19px;
+}
+
+.radio{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#6D5EF7;
+}
+
+.streak-row{
+  display:flex;
+  justify-content:space-between;
+  margin-top:16px;
+}
+
+.streak-day{
+  width:42px;
+  height:54px;
+  border-radius:10px;
+  background:#F5F5F5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+}
+
+.streak-day.active{
+  background:#6D5EF7;
+  color:white;
+}
+
+.streak-day.done{
+  background:#F2F0FF;
+  color:#6D5EF7;
+}
+
+.streak-text{
+  text-align:center;
+  margin-top:14px;
+  font-size:13px;
+  color:#6D5EF7;
+  font-weight:600;
+}
+
+.secondary-cta{
+  width:100%;
+  padding:10px;
+  border-radius:16px;
+  border:1px solid #D1D5DB;
+  background:white;
+  color:#6b7280;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:12px;
+  display:block;
+}
+.nav-tabs{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.nav-tab{
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid #D4CFFE;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+  background:white;
+  color:#6b7280;
+  white-space:nowrap;
+  font-family:'Inter',sans-serif;
+  transition:all 0.15s;
+}
+.nav-tab.active{
+  background:#6D5EF7;
+  color:white;
+  border-color:#6D5EF7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav-tabs" id="navTabs">
+  <div class="nav-tab active" onclick="goToScreen(0)">1 · Splash</div>
+  <div class="nav-tab" onclick="goToScreen(1)">2 · Exams</div>
+  <div class="nav-tab" onclick="goToScreen(2)">3 · Subjects</div>
+  <div class="nav-tab" onclick="goToScreen(3)">4 · First video</div>
+  <div class="nav-tab" onclick="goToScreen(4)">5 · Sign up</div>
+  <div class="nav-tab" onclick="goToScreen(5)">6 · OTP</div>
+  <div class="nav-tab" onclick="goToScreen(6)">7 · Home</div>
+  <div class="nav-tab" onclick="goToScreen(7)">8 · Goal</div>
+  <div class="nav-tab" onclick="goToScreen(8)">9 · Home ✓</div>
+</div>
+
+<div class="phone">
+
+  <!-- SCREEN 1 -->
+  <div class="screen active">
+
+    <div class="content">
+      <h1>Master your syllabus, 10 minutes at a time</h1>
+
+      <div class="sub">
+        A cinematic revision experience designed for every Govt exam aspirant.
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
+        <div style="padding:8px 14px; border-radius:999px; background:#F2F0FF; border:1px solid #D4CFFE; font-size:12px; font-weight:600; color:#6D5EF7;">📋 SSC CGL / CHSL</div>
+        <div style="padding:8px 14px; border-radius:999px; background:#F2F0FF; border:1px solid #D4CFFE; font-size:12px; font-weight:600; color:#6D5EF7;">🚂 Railways RRB</div>
+        <div style="padding:8px 14px; border-radius:999px; background:#F2F0FF; border:1px solid #D4CFFE; font-size:12px; font-weight:600; color:#6D5EF7;">🏛️ UPSC CSE</div>
+        <div style="padding:8px 14px; border-radius:999px; background:#F2F0FF; border:1px solid #D4CFFE; font-size:12px; font-weight:600; color:#6D5EF7;">🏦 Banking IBPS</div>
+        <div style="padding:8px 14px; border-radius:999px; background:#F2F0FF; border:1px solid #D4CFFE; font-size:12px; font-weight:600; color:#6D5EF7;">⚔️ Defence CDS</div>
+        <div style="padding:8px 14px; border-radius:999px; background:#F2F0FF; border:1px solid #D4CFFE; font-size:12px; font-weight:600; color:#6D5EF7;">📜 State PSC</div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:24px;">
+
+        <div style="flex:1; background:#F9F8FF; border:1px solid #E5E3FF; border-radius:12px; padding:14px 10px; text-align:center;">
+          <div style="font-size:20px; font-weight:800; color:#6D5EF7;">2000+</div>
+          <div style="font-size:10px; color:#6b7280; margin-top:3px;">Revision Videos</div>
+        </div>
+
+        <div style="flex:1; background:#F9F8FF; border:1px solid #E5E3FF; border-radius:12px; padding:14px 10px; text-align:center;">
+          <div style="font-size:20px; font-weight:800; color:#6D5EF7;">5000+</div>
+          <div style="font-size:10px; color:#6b7280; margin-top:3px;">Audio Notes</div>
+        </div>
+
+        <div style="flex:1; background:#F9F8FF; border:1px solid #E5E3FF; border-radius:12px; padding:14px 10px; text-align:center;">
+          <div style="font-size:20px; font-weight:800; color:#6D5EF7;">8L+</div>
+          <div style="font-size:10px; color:#6b7280; margin-top:3px;">Aspirants</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:20px; background:#F9F8FF; border:1px solid #E5E3FF; border-radius:12px; padding:14px;">
+        <div style="font-size:12px; color:#111827; line-height:1.7;">
+          💬 <em>"Revised 40 topics in a week before my SSC exam. Cleared with 98 percentile."</em>
+        </div>
+        <div style="font-size:11px; color:#6b7280; margin-top:6px;">— Priya S., SSC CGL 2024 · Rank 47</div>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button class="cta next-btn">
+        Start My Revision Journey →
+      </button>
+    </div>
+
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div class="screen">
+
+    <div class="content">
+
+      <div class="label">Step 1/3: Choose Exams</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:33%"></div></div>
+
+      <h1>What are you preparing for?</h1>
+
+      <div class="sub">
+        Select all exams you're targeting.
+        We’ll build one unified revision feed.
+      </div>
+
+      <div class="grid">
+
+        <div class="card selected">
+          <div class="card-title">SSC CGL</div>
+          <div class="card-sub">10 lakh+ aspirants</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">UPSC</div>
+          <div class="card-sub">Civil services</div>
+        </div>
+
+        <div class="card selected">
+          <div class="card-title">Railways</div>
+          <div class="card-sub">RRB NTPC / JE</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Banking</div>
+          <div class="card-sub">IBPS / SBI</div>
+        </div>
+
+      </div>
+
+      <div class="insight">
+        ✨ 72% syllabus overlap detected between SSC and Railways.
+        Your revision feed will intelligently combine both.
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button class="cta next-btn">
+        Continue →
+      </button>
+
+      <button class="secondary-cta" onclick="prevScreen()">
+        Go Back
+      </button>
+    </div>
+
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div class="screen">
+
+    <div class="content">
+
+      <div class="label">Step 2/3: Choose Subjects</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:66%"></div></div>
+
+      <h1>Where do you want to start?</h1>
+
+      <div class="sub">
+        Pick your weak areas — we'll prioritize these first in your revision feed.
+      </div>
+
+      <div class="chips">
+        <div class="chip selected">General Awareness</div>
+        <div class="chip">Polity</div>
+        <div class="chip selected">History</div>
+        <div class="chip">Geography</div>
+        <div class="chip">Economy</div>
+        <div class="chip selected">Science & Tech</div>
+        <div class="chip">Maths / Quant</div>
+        <div class="chip">Reasoning</div>
+        <div class="chip">Current Affairs</div>
+        <div class="chip">English</div>
+      </div>
+
+      <div class="insight">
+        ✨ Your personalised revision feed is being built —
+        filtered across all selected exams.
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button class="cta next-btn">
+        Build My Feed →
+      </button>
+
+      <button class="secondary-cta" onclick="prevScreen()">
+        Go Back
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- SCREEN 4 -->
+  <div class="screen">
+
+    <div class="content">
+
+      <div class="label">Step 3/3: Watch First Video</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+
+      <div class="video-box">
+
+        <div class="video-label">
+          2 min revision
+        </div>
+
+        <div class="play-btn"></div>
+
+        <div class="video-title">
+          Preamble of the Indian Constitution — Key Points
+        </div>
+
+        <div class="video-time">
+          2:04
+        </div>
+
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+
+        <div>
+          <div class="feature-title">
+            Not a lecture. A revision booster.
+          </div>
+
+          <div class="feature-sub">
+            Covers only what's asked in exams — in 2 minutes flat
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+
+        <div>
+          <div class="feature-title">
+            Watch once. Remember longer.
+          </div>
+
+          <div class="feature-sub">
+            Cinematic format activates visual memory
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📅</div>
+
+        <div>
+          <div class="feature-title">
+            10 min/day = 35 topics/week
+          </div>
+
+          <div class="feature-sub">
+            Aspirants who revise daily score 22% higher
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button class="cta next-btn">
+        Next →
+      </button>
+
+      <button class="secondary-cta" onclick="prevScreen()">
+        Go Back
+      </button>
+    </div>
+
+  </div>
+
+
+
+  <!-- SCREEN 5 -->
+  <div class="screen">
+
+    <div class="content">
+
+      <div class="sub" style="font-size:13px; color:#6b7280; margin-bottom:10px;">
+        Congrats on beginning your journey! 🎉
+      </div>
+
+      <h1 style="font-size:20px; line-height:1.3;">
+        Register to save your progress and learn more
+      </h1>
+
+      <div class="stats-simple">
+
+        <div class="simple-stat">
+          <strong>2000+</strong>
+          <div style="font-size:11px;">Revision videos</div>
+        </div>
+
+        <div class="simple-stat">
+          <strong>5000+</strong>
+          <div style="font-size:11px;">Audio notes</div>
+        </div>
+
+        <div class="simple-stat">
+          <strong>8 lac+</strong>
+          <div style="font-size:11px;">Users</div>
+        </div>
+
+      </div>
+
+      
+<input class="signup-input" placeholder="Enter your name" />
+
+<input class="signup-input" placeholder="Enter your mobile number" />
+
+
+    </div>
+
+    <div class="actions">
+
+      <button class="cta next-btn">
+        Get OTP →
+      </button>
+
+      <div class="or-text">
+        or continue with
+      </div>
+
+      
+<button class="google-btn" onclick="goToScreen(6)">
+  <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+  Sign in with Google
+</button>
+
+
+      <div class="trust-row">
+        <div>Safe & secure</div>
+        <div>No spam</div>
+      </div>
+
+      <button class="secondary-cta" onclick="prevScreen()">
+        Go Back
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- SCREEN 6 -->
+  <div class="screen">
+
+    <div class="content">
+
+      <h1>
+        Verify your number
+      </h1>
+
+      <div class="sub" style="font-size:14px; color:#111827;">
+        OTP sent to +91 98765 43210
+      </div>
+
+      <div class="otp-row">
+
+        <div class="otp-box">
+          4
+        </div>
+
+        <div class="otp-box">
+          2
+        </div>
+
+        <div class="otp-box otp-empty">
+          –
+        </div>
+
+        <div class="otp-box otp-empty">
+          –
+        </div>
+
+      </div>
+
+      <div class="resend">
+        Resend in <span>24s</span>
+      </div>
+
+      <div class="wait-box">
+        While you wait — you're about to unlock
+        <strong>2000+ cinematic revision videos</strong>
+        for SSC, UPSC, Railways & more.
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <button class="cta next-btn">
+        Verify & Continue →
+      </button>
+
+      <button class="secondary-cta" onclick="prevScreen()">
+        Go Back
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- SCREEN 7 -->
+  <div class="screen">
+
+    <div class="content">
+
+      <div class="top-row">
+
+        <div>
+          <div style="font-size:15px;">
+            Good morning, Rahul 👋
+          </div>
+
+          <div style="font-size:16px; font-weight:700; margin-top:4px;">
+            Day 1 streak 🔥 · SSC + RRB
+          </div>
+        </div>
+
+        <div class="goal">
+          Today's goal<br>
+          <strong>0 / 5 videos</strong>
+        </div>
+
+      </div>
+
+      <div class="tabs">
+
+        <div class="tab active">
+          All
+        </div>
+
+        <div class="tab">
+          SSC
+        </div>
+
+        <div class="tab">
+          RRB
+        </div>
+
+        <div class="tab">
+          Current Affairs
+        </div>
+
+      </div>
+
+      <div class="section-title">
+        Continue where you left off
+      </div>
+
+      <div class="resume-card">
+
+        <div class="resume-thumb"></div>
+
+        <div>
+
+          <div class="resume-title">
+            Preamble — Indian Constitution
+          </div>
+
+          <div class="resume-sub">
+            Polity · 2 min · SSC + UPSC
+          </div>
+
+          <div class="progress-line"></div>
+
+        </div>
+
+      </div>
+
+      <div class="section-title">
+        Trending in SSC this week
+      </div>
+
+      <div class="trending-row">
+
+        <div class="video-card">
+
+          <div class="video-thumb">
+
+            <div class="video-duration">
+              1:58
+            </div>
+
+          </div>
+
+          <div class="video-name">
+            GDP & National Income
+          </div>
+
+          <div class="video-meta">
+            Economy · SSC
+          </div>
+
+        </div>
+
+        <div class="video-card">
+
+          <div class="video-thumb blue">
+
+            <div class="video-duration">
+              2:11
+            </div>
+
+          </div>
+
+          <div class="video-name">
+            Fundamental Rights — Article 12–35
+          </div>
+
+          <div class="video-meta">
+            Polity · RRB + SSC
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <button class="cta next-btn">
+        Set My Daily Goal
+      </button>
+
+      <button class="secondary-cta" onclick="prevScreen()">Back</button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- SCREEN 8 -->
+  <div class="screen" id="screen8">
+
+    <div class="content">
+
+      <h1>
+        How much can you revise daily?
+      </h1>
+
+      <div class="sub" style="font-size:13px;">
+        Be realistic — consistency beats cramming every time
+      </div>
+
+      <div class="goal-options">
+
+        <div class="goal-option">
+          <div class="goal-time">5 min</div>
+          <div class="goal-sub">2–3 videos</div>
+        </div>
+
+        <div class="goal-option active">
+          <div class="goal-time">10 min</div>
+          <div class="goal-sub">5 videos</div>
+        </div>
+
+        <div class="goal-option">
+          <div class="goal-time">20 min</div>
+          <div class="goal-sub">10 videos</div>
+        </div>
+
+      </div>
+
+      
+<div class="revise-title">
+        Best time to revise?
+      </div>
+
+      <div class="time-card active">
+
+        <div>
+          <div class="time-main">
+            🌅 Morning — 7 AM
+          </div>
+
+          <div class="time-sub">
+            Fresh mind, best retention
+          </div>
+        </div>
+
+        <div class="toggle active"></div>
+
+      </div>
+
+      <div class="time-card">
+
+        <div>
+          <div class="time-main">
+            🌙 Night — 10 PM
+          </div>
+
+          <div class="time-sub">
+            After work, before sleep
+          </div>
+        </div>
+
+        <div class="toggle"></div>
+
+      </div>
+
+      <div class="time-card">
+
+        <div>
+          <div class="time-main">
+            💡 Commute time
+          </div>
+
+          <div class="time-sub">
+            Audio notes on the go
+          </div>
+        </div>
+
+        <div class="toggle"></div>
+
+      </div>
+
+      <div class="streak-row">
+
+
+        <div class="streak-day done">
+          <div>M</div>
+          <div>✓</div>
+        </div>
+
+        <div class="streak-day active">
+          <div>T</div>
+          <div>🔥</div>
+        </div>
+
+        <div class="streak-day">
+          <div>W</div>
+          <div>–</div>
+        </div>
+
+        <div class="streak-day">
+          <div>T</div>
+          <div>–</div>
+        </div>
+
+        <div class="streak-day">
+          <div>F</div>
+          <div>–</div>
+        </div>
+
+        <div class="streak-day">
+          <div>S</div>
+          <div>–</div>
+        </div>
+
+        <div class="streak-day">
+          <div>S</div>
+          <div>–</div>
+        </div>
+
+      </div>
+
+      <div class="streak-text">
+        🔥 Day 1 streak started — keep it going!
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <button class="cta next-btn">
+        Save My Daily Goal →
+      </button>
+
+      <button class="secondary-cta" onclick="prevScreen()">Back</button>
+
+    </div>
+
+  </div>
+
+
+<!-- SCREEN 9 -->
+  <div class="screen">
+
+    <div class="content">
+
+      <div class="top-row">
+
+        <div>
+          <div style="font-size:15px;">
+            Well done! You've successfully set your daily goal 🎉
+          </div>
+
+          <div style="font-size:16px; font-weight:700; margin-top:4px;">
+            Day 1 streak 🔥 · SSC + RRB
+          </div>
+        </div>
+
+        <div class="goal">
+          Today's goal<br>
+          <strong>0 / 5 videos</strong>
+        </div>
+
+      </div>
+
+      <div class="tabs">
+
+        <div class="tab active">
+          All
+        </div>
+
+        <div class="tab">
+          SSC
+        </div>
+
+        <div class="tab">
+          RRB
+        </div>
+
+        <div class="tab">
+          Current Affairs
+        </div>
+
+      </div>
+
+      <div class="section-title">
+        Continue where you left off
+      </div>
+
+      <div class="resume-card">
+
+        <div class="resume-thumb"></div>
+
+        <div>
+
+          <div class="resume-title">
+            Preamble — Indian Constitution
+          </div>
+
+          <div class="resume-sub">
+            Polity · 2 min · SSC + UPSC
+          </div>
+
+          <div class="progress-line"></div>
+
+        </div>
+
+      </div>
+
+      <div class="section-title">
+        Trending in SSC this week
+      </div>
+
+      <div class="trending-row">
+
+        <div class="video-card">
+
+          <div class="video-thumb">
+
+            <div class="video-duration">
+              1:58
+            </div>
+
+          </div>
+
+          <div class="video-name">
+            GDP & National Income
+          </div>
+
+          <div class="video-meta">
+            Economy · SSC
+          </div>
+
+        </div>
+
+        <div class="video-card">
+
+          <div class="video-thumb blue">
+
+            <div class="video-duration">
+              2:11
+            </div>
+
+          </div>
+
+          <div class="video-name">
+            Fundamental Rights — Article 12–35
+          </div>
+
+          <div class="video-meta">
+            Polity · RRB + SSC
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <button class="cta" onclick="goToScreen(7)">Update My Goal</button>
+
+      <button class="secondary-cta">Home</button>
+
+    </div>
+
+  </div>
+
+
+
+  
+</div>
+
+<script>
+const screens = document.querySelectorAll('.screen');
+const tabs = document.querySelectorAll('.nav-tab');
+let current = 0;
+const history = [];
+
+function syncTab(index){
+  tabs.forEach(t => t.classList.remove('active'));
+  if(tabs[index]) tabs[index].classList.add('active');
+}
+
+function showScreen(index){
+  screens.forEach(screen => screen.classList.remove('active'));
+  screens[index].classList.add('active');
+  current = index;
+  syncTab(index);
+}
+
+function nextScreen(){
+  if(current < screens.length - 1){
+    history.push(current);
+    showScreen(current + 1);
+  }
+}
+
+function prevScreen(){
+  if(history.length > 0){
+    showScreen(history.pop());
+  } else if(current > 0){
+    showScreen(current - 1);
+  }
+}
+
+function goToScreen(index){
+  history.push(current);
+  showScreen(index);
+}
+
+document.querySelectorAll('.next-btn').forEach(btn=>{
+  btn.addEventListener('click', nextScreen);
+});
+
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('click', ()=>{
+    card.classList.toggle('selected');
+  });
+});
+
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    chip.classList.toggle('selected');
+  });
+});
+
+document.querySelectorAll('.goal-option').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    document.querySelectorAll('.goal-option').forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.time-card').forEach(card=>{
+  card.addEventListener('click', ()=>{
+    document.querySelectorAll('.time-card').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.toggle').forEach(toggle=>{
+  toggle.addEventListener('click', ()=>{
+    toggle.classList.toggle('active');
+  });
+});
+
+</script>
+
+</body>
+</html>
